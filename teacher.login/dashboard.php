@@ -195,6 +195,10 @@ font-weight: 900px;
 
      <div class="menu">
 <ul>
+     <li>  
+        <!-- <i class="fa-solid fa-image"></i> -->
+        <a href="teacher_detail.php">Teacher Detail  </a>
+    </li>
     <li>  
         <!-- <i class="fa-solid fa-image"></i> -->
         <a href="#">Teacher Profile  </a>
@@ -205,7 +209,7 @@ font-weight: 900px;
     </li>
     <li>
     <!-- <i class="fa-solid fa-image"></i> -->
-      <a href="teacher_result.php">Apload Result </a>
+      <a href="#">Apload Result </a>
     </li>
     <li>
         <!-- <i class="fa-solid fa-store"></i> -->

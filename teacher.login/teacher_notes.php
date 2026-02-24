@@ -199,6 +199,10 @@ if (isset($_GET['delete'])) {
             <div class="menu-section">
                 <div class="menu-section-title">Main Menu</div>
                 <ul>
+                     <li><a href="teacher_detail.php">
+                        <i class="fas fa-home"></i>
+                        <span>Teacher Detail</span>
+                    </a></li>
                     <li><a href="teacher_dashboard.php">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
@@ -215,7 +219,7 @@ if (isset($_GET['delete'])) {
                         <i class="fas fa-user-check"></i>
                         <span>Attendance</span>
                     </a></li>
-                     <li><a href="teacher_results.php" ><!--class="active"> -->
+                     <li><a href="teacher_result.php" ><!--class="active"> -->
                         <i class="fas fa-chart-line"></i>
                         <span>Results</span>
                     </a></li>
@@ -235,9 +239,11 @@ if (isset($_GET['delete'])) {
     <!-- Main Content -->
     <div class="main-content">
         <div class="page-header">
-            <h1><i class="fas fa-sticky-note"></i>Notes</h1>
+              <h1> <i class="fas fa-sticky-note"></i>Notes</h1>
         </div>
         
               
 </body> 
 </html>
+
+

@@ -202,15 +202,15 @@ font-weight: 900px;
     </li>
     <li> 
     <!-- <i class="fa-solid fa-arrow-up-right-from-square"></i> -->
-    <a href="#">student result</a>
+    <a href="student_result.php">student result</a>
     </li>
     <li>
     <!-- <i class="fa-solid fa-image"></i> -->
-      <a href="#" >time table</a>
+      <a href="student_timetable.php" >time table</a>
     </li>
     <li>
         <!-- <i class="fa-solid fa-store"></i> -->
-        <a href="#">Attendance Report</a>
+        <a href="student_Attendance.php">Attendance Report</a>
     </li>
     <li>
         <!-- <i class="fa-solid fa-phone"></i> -->
@@ -218,11 +218,11 @@ font-weight: 900px;
     </li>
      <li>
         <!-- <i class="fa-solid fa-phone"></i> -->
-        <a href="#" >Home Work</a>
+        <a href="student_homework.php" >Home Work</a>
     </li>
     <li>
         <!-- <i class="fa-regular fa-comments"></i> -->
-        <a href="#">Notice</a>
+        <a href="student_notes.php">Notes</a>
     </li>
     <li>
         <!-- <i class="fa-regular fa-comments"></i> -->

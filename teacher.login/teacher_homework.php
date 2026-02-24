@@ -182,8 +182,7 @@ if (isset($_GET['delete'])) {
         .page-header h1 {
             color: #2c3e50;
             font-size: 28px;
-        }
-        
+        }     
         
     </style>
 </head>
@@ -199,6 +198,10 @@ if (isset($_GET['delete'])) {
             <div class="menu-section">
                 <div class="menu-section-title">Main Menu</div>
                 <ul>
+                     <li><a href="teacher_detail.php">
+                        <i class="fas fa-home"></i>
+                        <span>Teacher Detail</span>
+                    </a></li>
                     <li><a href="teacher_dashboard.php">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
@@ -215,7 +218,7 @@ if (isset($_GET['delete'])) {
                         <i class="fas fa-user-check"></i>
                         <span>Attendance</span>
                     </a></li>
-                     <li><a href="teacher_results.php" ><!--class="active"> -->
+                     <li><a href="teacher_result.php" ><!--class="active"> -->
                         <i class="fas fa-chart-line"></i>
                         <span>Results</span>
                     </a></li>
@@ -235,9 +238,109 @@ if (isset($_GET['delete'])) {
     <!-- Main Content -->
     <div class="main-content">
         <div class="page-header">
-              <h1><i class="fas fa-book"></i>HomeWork</h1>
+            <h1> <i class="fas fa-book"></i>Home-Work</h1>
         </div>
         
               
 </body> 
 </html>
+
+<?php
+session_start();
+
+if (!isset($_SESSION['homework'])) {
+    $_SESSION['zz'] = [];
+}
+
+// Add Note
+if (isset($_POST['add_homework'])) {
+    $_SESSION['homework'][] = [
+        'date' => $_POST['date'],
+        'subject' => $_POST['subject'],
+        'homework' => $_POST['homework']
+    ];
+}
+
+// Delete homework (SAFE METHOD)
+if (isset($_POST['delete_homework'])) {
+    $index = $_POST['delete_index'];
+
+    if (isset($_SESSION['homework'][$index])) {
+        unset($_SESSION['homework'][$index]);
+        $_SESSION['homework'] = array_values($_SESSION['homework']); // reindex
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Add homework</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+<style>
+body{ background:#f4f6f9;}
+.container-box{ max-width:900px; margin:40px auto;}
+</style>
+</head>
+<body>
+
+<div class="container container-box">
+<h3 class="text-center mb-4">📝 Add Student Home-Work</h3>
+
+<!-- Add Form -->
+<form method="post" class="mb-4">
+<div class="form-row">
+<div class="form-group col-md-3">
+<input type="date" name="date" class="form-control" required>
+</div>
+<div class="form-group col-md-3">
+<input type="text" name="subject" class="form-control" placeholder="Subject" required>
+</div>
+<div class="form-group col-md-4">
+<input type="text" name="homework" class="form-control" placeholder="Enter homework" required>
+</div>
+<div class="form-group col-md-2">
+<button type="submit" name="add_homework" class="btn btn-primary btn-block">Add</button>
+</div>
+</div>
+</form>
+
+<h4>📘 All Home-Work</h4>
+
+<?php if(!empty($_SESSION['homework'])): ?>
+<table class="table table-bordered text-center">
+<tr class="thead-dark">
+<th>Date</th>
+<th>Subject</th>
+<th>Home-Work</th>
+<th>Action</th>
+</tr>
+
+<?php foreach($_SESSION['homework'] as $index => $n): ?>
+<tr>
+<td><?= htmlspecialchars($n['date']) ?></td>
+<td><?= htmlspecialchars($n['subject']) ?></td>
+<td><?= htmlspecialchars($n['homework']) ?></td>
+<td>
+    <!-- DELETE FORM -->
+    <form method="post" style="display:inline;">
+        <input type="hidden" name="delete_index" value="<?= $index ?>">
+        <button type="submit" name="delete_homework" 
+            class="btn btn-danger btn-sm"
+            onclick="return confirm('Delete this homework?')">
+            Delete
+        </button>
+    </form>
+</td>
+</tr>
+<?php endforeach; ?>
+
+</table>
+<?php else: ?>
+<p class="text-center text-muted">No Home-Work added yet.</p>
+<?php endif; ?>
+
+</div>
+</body>
+</html>
+

@@ -363,6 +363,10 @@ if (isset($_GET['delete'])) {
             <div class="menu-section">
                 <div class="menu-section-title">Main Menu</div>
                 <ul>
+                      <li><a href="teacher_detail.php">
+                        <i class="fas fa-home"></i>
+                        <span>Teacher Detail</span>
+                    </a></li>
                     <li><a href="teacher_dashboard.php">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
@@ -399,92 +403,9 @@ if (isset($_GET['delete'])) {
     <!-- Main Content -->
     <div class="main-content">
         <div class="page-header">
-            <h1><i class="fas fa-chart-line"></i> Student Results Management</h1>
+            <h1><i class="fas fa-chart-line"></i> Teacher Result</h1>
         </div>
         
-        <?php if($message): ?>
-            <div class="message success"><?php echo $message; ?></div>
-        <?php endif; ?>
-        
-        <?php if($error): ?>
-            <div class="message error"><?php echo $error; ?></div>
-        <?php endif; ?>
-        
-        <!-- Add Result Form -->
-        <div class="form-card">
-            <h2><i class="fas fa-plus-circle"></i> Add New Result</h2>
-            
-            <form method="POST" action="">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label><i class="fas fa-user"></i> Select Student</label>
-                        <select name="student_id" id="studentSelect" required onchange="updateStudentName()">
-                            <option value="">-- Select Student --</option>
-                            <?php foreach($students as $student): ?>
-                                <option value="<?php echo $student['id']; ?>" 
-                                        data-name="<?php echo $student['name']; ?>"
-                                        data-roll="<?php echo $student['student_rollno']; ?>"
-                                        data-class="<?php echo $student['class']; ?>">
-                                    <?php echo $student['name']; ?> 
-                                    (<?php echo $student['student_rollno']; ?>)
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label><i class="fas fa-user-tag"></i> Student Name</label>
-                        <input type="text" name="student_name" id="studentName" readonly required>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label><i class="fas fa-clipboard-list"></i> Exam Name</label>
-                        <select name="exam_name" required>
-                            <option value="">-- Select Exam --</option>
-                            <option value="Unit Test 1">Unit Test 1</option>
-                            <option value="Unit Test 2">Unit Test 2</option>
-                            <option value="Mid Term">Mid Term</option>
-                            <option value="Final Exam">Final Exam</option>
-                            <option value="Quiz 1">Quiz 1</option>
-                            <option value="Quiz 2">Quiz 2</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label><i class="fas fa-book"></i> Subject</label>
-                        <select name="subject" required>
-                            <option value="">-- Select Subject --</option>
-                            <option value="Mathematics">Mathematics</option>
-                            <option value="Physics">Physics</option>
-                            <option value="Chemistry">Chemistry</option>
-                            <option value="Biology">Biology</option>
-                            <option value="English">English</option>
-                            <option value="Hindi">Hindi</option>
-                            <option value="Computer Science">Computer Science</option>
-                            <option value="Social Science">Social Science</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label><i class="fas fa-star"></i> Marks Obtained</label>
-                        <input type="number" name="marks" id="marks" min="0" placeholder="Enter marks" required oninput="calculateGrade()">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label><i class="fas fa-star-half-alt"></i> Total Marks</label>
-                        <input type="number" name="total_marks" id="totalMarks" min="1" value="100" required oninput="calculateGrade()">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label><i class="fas fa-graduation-cap"></i> Grade</label>
-                        <input type="text" name="grade" id="grade" readonly>
-                    </div>
-                </div>
-                
-                <button type="submit" name="add
+      
 </body> 
 </html>

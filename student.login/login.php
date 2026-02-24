@@ -63,7 +63,7 @@ if (isset($_POST['login'])) {
     <div class="login-form">
         <h2 class="text-center">Login Form</h2>
         <?php if (isset($error)) { echo "<p class='text-danger'>$error</p>"; } ?>  <!-- एरर डिस्प्ले करें -->
-        <form method="post" action="dashboard.php">
+        <form method="post" action="">
             <div class="form-group">
                 <label for="username">Username:</label>
                 <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username" required>
@@ -82,7 +82,7 @@ if (isset($_POST['login'])) {
                     </div>
                 </div>
             </div>
-            <button type="submit" name="login" class="btn btn-primary btn-block">Login</button>
+        <button type="submit" name="login" class="btn btn-primary btn-block">Login</button>
         </form>
     </div>
 

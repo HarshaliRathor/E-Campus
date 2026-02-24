@@ -44,9 +44,8 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=settings" />
       <link rel="stylesheet" 
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" /> 
-
+      
           <?php include ('../inc/link.html');?>
-
       <style>
            *{
     margin: 0;
@@ -59,7 +58,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
       height: 100vh;  
     background-size: cover;
     /* object-fit:cover; */
-    overflow:hidden;
+    /* overflow:hidden; */
 }
  .btn_one {
 color:black;

@@ -217,7 +217,7 @@ if (isset($_GET['delete'])) {
                     </a></li>
                      <li><a href="student_results.php" ><!--class="active"> -->
                         <i class="fas fa-chart-line"></i>
-                        <span>Results</span>
+                        <span>Result</span>
                     </a></li>
                     <li><a href="student_timetable.php">
                         <i class="fas fa-calendar-alt"></i>

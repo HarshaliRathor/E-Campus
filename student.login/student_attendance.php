@@ -1,3 +1,5 @@
+
+
 <?php
 //require_once 'db.php';
 
@@ -199,7 +201,7 @@ if (isset($_GET['delete'])) {
             <div class="menu-section">
                 <div class="menu-section-title">Main Menu</div>
                 <ul>
-                    <li><a href="student_dashboard.php">
+                    <li><a href="studentr_dashboard.php">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
                     </a></li>
@@ -215,9 +217,9 @@ if (isset($_GET['delete'])) {
                         <i class="fas fa-user-check"></i>
                         <span>Attendance</span>
                     </a></li>
-                     <li><a href="student_result.php" ><!--class="active"> -->
+                     <li><a href="student_results.php" ><!--class="active"> -->
                         <i class="fas fa-chart-line"></i>
-                        <span>Results</span>
+                        <span>Result</span>
                     </a></li>
                     <li><a href="student_timetable.php">
                         <i class="fas fa-calendar-alt"></i>
@@ -235,69 +237,9 @@ if (isset($_GET['delete'])) {
     <!-- Main Content -->
     <div class="main-content">
         <div class="page-header">
-            <h1> <i class="fas fa-user-check"></i>Attendance</h1>
+              <h1><i class="fas fa-user-check"></i>Attendence</h1>
         </div>
         
               
 </body> 
-</html>
-
-
-<?php
-$attendance = [
-    ['date'=>'2026-02-20','status'=>'Present'],
-    ['date'=>'2026-02-21','status'=>'Absent'],
-    ['date'=>'2026-02-22','status'=>'Present'],
-    ['date'=>'2026-02-23','status'=>'Present'],
-];
-
-$totalDays = count($attendance);
-$presentDays = 0;
-
-foreach($attendance as $a){
-    if($a['status'] == 'Present'){
-        $presentDays++;
-    }
-}
-
-$attendancePercent = ($presentDays/$totalDays)*100;
-?>
-
-<!DOCTYPE html>
-<html>
-<head>
-<title>Attendance</title>
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-<style>
-body{ background:#f4f6f9;}
-.attendance-box{ max-width:800px; margin:40px auto; padding:30px; background:#fff; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.1);}
-</style>
-</head>
-<body>
-
-<div class="attendance-box">
-<h3 class="text-center mb-4">📅 Attendance Report</h3>
-
-<table class="table table-bordered text-center">
-<tr class="thead-dark">
-<th>Date</th>
-<th>Status</th>
-</tr>
-
-<?php foreach($attendance as $a): ?>
-<tr>
-<td><?= $a['date'] ?></td>
-<td>
-<span class="badge <?= $a['status']=='Present' ? 'badge-success' : 'badge-danger' ?>">
-<?= $a['status'] ?>
-</span>
-</td>
-</tr>
-<?php endforeach; ?>
-</table>
-
-<h5 class="text-right">Attendance: <?= number_format($attendancePercent,2) ?>%</h5>
-
-</div>
-</body>
 </html>

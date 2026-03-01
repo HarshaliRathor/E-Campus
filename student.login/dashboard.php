@@ -1,253 +1,246 @@
-<?php
-session_start();  // Start session
-error_reporting(E_ALL);  // Show errors for debugging
-ini_set('display_errors', 1);
 
-// Check if form was submitted
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
-    $username = $_POST['username'] ?? '';
-    $password = $_POST['password'] ?? '';
+
+<?php
+//require_once 'db.php';
+
+// Check if teacher is logged in
+//if (!isLoggedIn() || $_SESSION['role'] != 'teacher') {
+//    redirect('login.php');
+//}
+
+// $user_id = $_SESSION['user_id'];
+// $message = '';
+// $error = '';
+
+// Get all students for dropdown
+// $stmt = $conn->prepare("SELECT u.id, u.name, sp.student_rollno, sp.class, sp.section 
+//                         FROM users u 
+//                         JOIN student_profiles sp ON u.id = sp.user_id 
+//                         WHERE u.role = 'student' 
+//                         ORDER BY u.name ASC");
+// $stmt->execute();
+// $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Get existing results
+// $stmt = $conn->prepare("SELECT r.*, u.name as teacher_name 
+//                         FROM results r 
+//                         JOIN users u ON r.created_by = u.id 
+//                         ORDER BY r.created_at DESC");
+// $stmt->execute();
+// $all_results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Add new result
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_result'])) {
+    $student_id = $_POST['student_id'];
+    $student_name = $_POST['student_name'];
+    $exam_name = $_POST['exam_name'];
+    $subject = $_POST['subject'];
+    $marks = $_POST['marks'];
+    $total_marks = $_POST['total_marks'];
     
-    // Simple check (replace with real logic)
-    if ($username === "admin" && $password === "password") {
-        $_SESSION['loggedin'] = true;
-        $_SESSION['username'] = $username;
-        header("Location: dashboard.php");  // Redirect to dashboard
-        exit();
+    // Calculate grade
+    $percentage = ($marks / $total_marks) * 100;
+    if ($percentage >= 90) $grade = 'A+';
+    elseif ($percentage >= 80) $grade = 'A';
+    elseif ($percentage >= 70) $grade = 'B';
+    elseif ($percentage >= 60) $grade = 'C';
+    elseif ($percentage >= 50) $grade = 'D';
+    else $grade = 'F';
+    
+    $stmt = $conn->prepare("INSERT INTO results (student_id, student_name, exam_name, subject, marks, total_marks, grade, created_by) 
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    
+    if ($stmt->execute([$student_id, $student_name, $exam_name, $subject, $marks, $total_marks, $grade, $user_id])) {
+        $message = "Result added successfully!";
     } else {
-        // On failure, redirect back with error
-        header("Location: login.php?error=invalid");
-        exit();
+        $error = "Error adding result!";
     }
 }
 
-// If not logged in, redirect to login
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-    header("Location: login.php");
-    exit();
+// Delete result
+if (isset($_GET['delete'])) {
+    $id = $_GET['delete'];
+    $stmt = $conn->prepare("DELETE FROM results WHERE id = ? AND created_by = ?");
+    if ($stmt->execute([$id, $user_id])) {
+        $message = "Result deleted successfully!";
+    }
 }
-
-// If logged in, show dashboard
-//echo "<h1>डैशबोर्ड में आपका स्वागत है, " . htmlspecialchars($_SESSION['username']) . "!</h1>";
-//echo "<p>यहाँ आपकी स्कूल की जानकारी है।</p>";
-// Add more content here, e.g., links to other pages
-//echo "<a href='logout.php'>लॉगआउट</a>";  // Optional logout link
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>project</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=settings" />
-      <link rel="stylesheet" 
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" /> 
-      
-          <?php include ('../inc/link.html');?>
-      <style>
-           *{
-    margin: 0;
-    padding: 0;
-    font-family: "poppins ,sans-serif";
-}
-.main_box{
-    /* background: url("../images/photo2.jpeg");  */
-     background-color: rgba(239, 3, 239, 0.35);
-      height: 100vh;  
-    background-size: cover;
-    /* object-fit:cover; */
-    /* overflow:hidden; */
-}
- .btn_one {
-color:black;
- font-size: 30px;
-font-weight: 700px; 
- position: absolute;
-left: 16px;
-line-height: 80px; 
- cursor: pointer;
-transition: all 0.3s linear;   
-
-  }
-   .sidebar_menu{            /*ye cross button ke pass */
-    position: fixed;
-     left: -350px ;   
-      height: 100%;
-     width: 250px; 
-     /* background-color: rgba(11, 94, 237, 0.1); */
-    box-shadow: 0 0 10px rgba(58, 9, 170, 0.9);
-    transition: all 0.3s linear; 
-     background-color: rgba(239, 3, 239, 0.35);
- }
- /* .sidebar_menu .logo {
-    position: absolute;
-     width:100px; 
-     height:300px; 
-     line-height: 50px;  
-     box-shadow: 0px 2px 10px rgba(133, 10, 10, 0.35); 
-     height: 60px;
- } */
-  .sidebar_menu .Logo a{
-     position: absolute;
-    left: 45px;
-    color:black;  
-     text-decoration:none;
-    font-size: 20px;
-    font-weight: 900px; 
-     top : 10px;
-  }  
- .sidebar_menu .btn_two i{
-    color: black;
-    font-size: 25px;
-    line-height: 60px;
-    position: absolute;
-    left: 170px; 
-     opacity: 1;
-   cursor: pointer;
-   transition: all 0.3s linear;
-   top : 20px
-} 
- 
- .sidebar_menu .menu{
-   position: absolute;           /*  ye pure menu ke liye */
-    width: 100%;
-    top: 80px;
-   background-color: rgba(239, 3, 239, 0.35);
-} 
- .sidebar_menu .menu li{
-    margin-top: 6px;
-    padding: 14px 30px;
- }
-
-.sidebar_menu .menu i,a{
-color:white;
-text:dark;
-text-decoration: none;
-font-size: 20px; 
-font-weight: 900px;
-
-}
-.sidebar_menu .menu i{
-    padding-right:3px ;
-
-}
-.sidebar_menu .Social_media {
-    position: absolute;
-    bottom: 20px; 
-    left: 20px;
-
-}
-.sidebar_menu .Social_media i {
-    color:white;
-      opacity: 0.5;    /* haver kerne per dark hoker dikhe */
-    padding: 5px; 
-}
-     #check{
-         display: none; 
-    }
-    .sidebar_menu .menu li:hover{
-    box-shadow: 0 0 10px rgba(16, 26, 115, 0.35);
-
-   }
-   .btn_one i:hover{
-    font-size: 40px;
-
-   }
-   .btn_two i:hover{
-    font-size:40px;
-   }  
-    .sidebar_menu .Social_media i:hover{
-    opacity: 1;
-    transform: scale(1.2);  /* haver kerne per bade dikhe */
-
-   }
-   #check:checked ~ .sidebar_menu{   
-      left: 0;
-   }
-   #check:checked ~ .btn_one i{
-    opacity: 0;
-   } 
-  
-   #check:checked ~ .sidebar_menu .btn_two i{
-    opacity: 1;
-   }
-      </style>
+    <title>Teacher Results - E-Campus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6f9;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-header h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-section-title {
+            padding: 10px 25px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+        }
+        
+        .sidebar-menu ul {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin: 2px 10px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-menu a i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .logout-btn {
+            margin: 20px 10px;
+            padding: 12px 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: calc(100% - 20px);
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+        
+        
+    </style>
 </head>
-<body> 
-          <?php include ('../inc/header.html');?>
-
- <div class="main_box">
-        <input type="checkbox" id="check"/>
-         <div class="btn_one"> <!-- three line btn -->
-        <label for="check" style="color:black ">
-            <i class="fa-solid fa-bars"></i>
-        </label>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>E-Campus</h2>
+            <p>Teacher Panel</p>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Main Menu</div>
+                <ul>
+                    <li><a href="student_profile.php">
+                        <i class="fas fa-home"></i>
+                        <span>Profile</span>
+                    </a></li>
+                    <li><a href="student_homework.php">
+                        <i class="fas fa-book"></i>
+                        <span>Homework</span>
+                    </a></li>
+                    <li><a href="student_notes.php">
+                        <i class="fas fa-sticky-note"></i>
+                        <span>Notes</span>
+                    </a></li>
+                    <li><a href="student_attendance.php">
+                        <i class="fas fa-user-check"></i>
+                        <span>Attendance</span>
+                    </a></li>
+                     <li><a href="student_results.php" ><!--class="active"> -->
+                        <i class="fas fa-chart-line"></i>
+                        <span>Result</span>
+                    </a></li>
+                    <li><a href="student_timetable.php">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Time Table</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <a href="logout.php" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
     </div>
-    <div class="sidebar_menu">
-        <div class="Logo">
-        <a href="#">Student Details</a>
-    </div>
-     <div class="btn_two">   <!-- cross btn -->
-        <label for="check">
-            <i class="fa-solid fa-xmark"></i>
-        </label>
-    </div>
-     <div class="menu mb-0 mt-0">
-<ul>  
-    <li>  
-        <!-- <i class="fa-solid fa-image"></i> -->
-        <a href="student_profile.php">Student profile</a>
-    </li>
-    <li> 
-    <!-- <i class="fa-solid fa-arrow-up-right-from-square"></i> -->
-    <a href="student_result.php">student result</a>
-    </li>
-    <li>
-    <!-- <i class="fa-solid fa-image"></i> -->
-      <a href="student_timetable.php" >time table</a>
-    </li>
-    <li>
-        <!-- <i class="fa-solid fa-store"></i> -->
-        <a href="student_Attendance.php">Attendance Report</a>
-    </li>
-    <li>
-        <!-- <i class="fa-solid fa-phone"></i> -->
-        <a href="#">progress report</a>
-    </li>
-     <li>
-        <!-- <i class="fa-solid fa-phone"></i> -->
-        <a href="student_homework.php" >Home Work</a>
-    </li>
-    <li>
-        <!-- <i class="fa-regular fa-comments"></i> -->
-        <a href="student_notes.php">Notes</a>
-    </li>
-    <li>
-        <!-- <i class="fa-regular fa-comments"></i> -->
-        <a href="#">Study Material</a>
-    </li>
-    <li>
-        <!-- <i class="fa-regular fa-comments"></i> -->
-        <a href="#">Feedback</a>
-    </li>
-  </ul>
-   <br>
- <br>
- <br>
- </div>
-
-     <!-- <div class="Social_media">
-        <ul>
-            <a href="#"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a> 
-         </ul> 
-       </div> -->
-      </div>
-    </div>
-</body>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+              <h1><i class="fas fa-book"></i>HomeWork</h1>
+        </div>
+        
+              
+</body> 
 </html>
-

@@ -1,83 +1,177 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - [School Name]</title>
+    <title>Contact Us - Hamara School</title>
+      <?php include 'inc/link.html';?>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
-        header { background-color: #007bff; color: white; text-align: center; padding: 20px; }
-        .container { max-width: 1200px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        .section { margin-bottom: 30px; }
-        h2 { color: #333; }
-        .contact-info { display: flex; flex-wrap: wrap; }
-        .contact-item { flex: 1; min-width: 250px; margin: 10px; }
-        .contact-item h3 { color: #007bff; }
-        iframe { width: 100%; height: 300px; border: none; }
-        form { display: flex; flex-direction: column; }
-        input, textarea { margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
-        button { background-color: #007bff; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; }
-        button:hover { background-color: #0056b3; }
-        footer { text-align: center; padding: 10px; background-color: #007bff; color: white; }
+        /* CSS: Design ke liye */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ac0d25;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        /* Do column wali layout */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Contact Info Styling */
+        .contact-info h3 {
+            color: #0056b3;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-item span {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #0056b3;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't increase width */
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #0056b3;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+           
+        }
+
+        button:hover {
+            background-color: #004494;
+        }
+
+        /* Mobile ke liye adjustment */
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Contact Us</h1>
-        <p>Get in touch with [School Name] for inquiries, admissions, or support.</p>
-    </header>
-
+  <?php include 'inc/header.html';?>
     <div class="container">
-        <section class="section">
-            <h2>Our Contact Information</h2>
+        <h1>Contact Us</h1>
+        
+        <div class="contact-wrapper">
+            <!-- Left Side: School Information -->
             <div class="contact-info">
-                <div class="contact-item">
-                    <h3>Address</h3>
-                    <p>[School Name]<br>
-                    [Street Address, City, State, ZIP Code, Country]<br>
-                    Example: 123 Education Lane, Mumbai, Maharashtra, 400001, India</p>
+                <h3>School Contact Details</h3>
+                <p>Hamein contact karein agar aapke koi sawaal hain.</p>
+                
+                <div class="info-item">
+                    <span>📍 Address:</span>
+                    <p>123, School Road, City Name, State - 123456</p>
                 </div>
-                <div class="contact-item">
-                    <h3>Phone</h3>
-                    <p>Main Office: [Phone Number]<br>
-                    Example: +91-22-1234-5678<br>
-                    Admissions: +91-22-1234-5679</p>
+                
+                <div class="info-item">
+                    <span>📞 Phone:</span>
+                    <p>+91 98765 43210</p>
                 </div>
-                <div class="contact-item">
-                    <h3>Email</h3>
-                    <p>General: info@[schoolwebsite].com<br>
-                    Example: info@schoolname.edu.in<br>
-                    Support: support@[schoolwebsite].com</p>
-                </div>
-                <div class="contact-item">
-                    <h3>Office Hours</h3>
-                    <p>Monday - Friday: 8:00 AM - 5:00 PM<br>
-                    Saturday: 9:00 AM - 1:00 PM<br>
-                    Sunday: Closed</p>
+                
+                <div class="info-item">
+                    <span>✉️ Email:</span>
+                    <p>info@hamaraschool.com</p>
                 </div>
             </div>
-        </section>
 
-        <section class="section">
-            <h2>Find Us on the Map</h2>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.123456789012!2d72.877656!3d19.076090!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzMzLjkiTiA3MsKwNTInMzkuNSJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
-            <p>Note: Replace the embed link with your school's actual Google Maps location for accuracy.</p>
-        </section>
+            <!-- Right Side: Contact Form -->
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                
+                <!-- Note: Is form ko work karne ke liye aapko backend chahiye. 
+                     Agar aap chahte hain bas frontend dikhe, toh yeh code use karein. 
+                     Email bhejne ke liye niche method check karein. -->
+                
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name (Naam):</label>
+                        <input type="text" id="name" name="name" placeholder="Apna naam likhein" required>
+                    </div>
 
-        <section class="section">
-            <h2>Send Us a Message</h2>
-            <form action="/submit-form" method="post"> <!-- Replace with your form handler -->
-                <input type="text" name="name" placeholder="Your Full Name" required>
-                <input type="email" name="email" placeholder="Your Email Address" required>
-                <input type="tel" name="phone" placeholder="Your Phone Number" required>
-                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-                <button type="submit">Submit</button>
-            </form>
-        </section>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="apna@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 ..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message (Paanch):</label>
+                        <textarea id="message" name="message" placeholder="Yeh likhein aapko kya help chahiye..." required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message (Bhejin)</button>
+                </form>
+            </div>
+        </div>
     </div>
-
-    <footer>
-        <p>&copy; 2023 [School Name]. All rights reserved.</p>
-    </footer>
+  <?php include 'inc/footer.html';?>
 </body>
 </html>

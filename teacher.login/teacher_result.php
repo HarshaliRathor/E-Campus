@@ -167,188 +167,79 @@ if (isset($_GET['delete'])) {
         
         /* Main Content */
         .main-content {
-            margin-left: 260px;
+            margin-left: 240px;
             flex: 1;
-            padding: 30px;
+            padding: 20px;
         }
         
         .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
         
         .page-header h1 {
             color: #2c3e50;
             font-size: 28px;
         }
-        
-        /* Message Styles */
-        .message {
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+       /* <!-- form container --> */
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
         }
-        
-        .message.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        /* Form Card */
-        .form-card {
+        .container{
+            margin-top:30px;
+            margin-right:120px;
+            width: 600px;   /* Width Increased */
+            margin: 60px auto;
             background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            
+             
         }
-        
-        .form-card h2 {
-            color: #2c3e50;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #f0f0f0;
+        input{
+            width: 95%;
+            padding: 8px;
+            margin: 6px 0;
         }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 500;
-        }
-        
-        .form-group input, 
-        .form-group select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+        button{
+            padding: 10px 18px;
+            margin: 8px;
+            border: none;
+            color: white;
+            cursor: pointer;
             font-size: 14px;
         }
-        
-        .form-group input:focus, 
-        .form-group select:focus {
-            outline: none;
-            border-color: #667eea;
+        .generate{
+            background: #28a745;
         }
-        
-        .btn-submit {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: transform 0.2s;
+        .print{
+            background: #007bff;
         }
-        
-        .btn-submit:hover {
-            transform: translateY(-2px);
-        }
-        
-        /* Table */
-        .table-card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        
-        .table-card h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-        }
-        
-        .data-table {
+        table{
             width: 100%;
+            margin-top: 20px;
             border-collapse: collapse;
         }
-        
-        .data-table th,
-        .data-table td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
+        table, th, td{
+            border: 1px solid #333;
         }
-        
-        .data-table th {
-            background: #667eea;
+        th{
+            background: #007bff;
             color: white;
-            font-weight: 600;
+        }
+        th, td{
+            padding: 10px;
+            text-align: center;
+        }
+        .result-box{
+            margin-top: 25px;
         }
         
-        .data-table tr:hover {
-            background: #f8f9fa;
-        }
-        
-        .grade-badge {
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        
-        .grade-A+ { background: #28a745; color: white; }
-        .grade-A { background: #20c997; color: white; }
-        .grade-B { background: #17a2b8; color: white; }
-        .grade-C { background: #ffc107; color: #333; }
-        .grade-D { background: #fd7e14; color: white; }
-        .grade-F { background: #dc3545; color: white; }
-        
-        .btn-delete {
-            background: #e74c3c;
-            color: white;
-            padding: 6px 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        
-        .search-box {
-            padding: 10px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            width: 300px;
-            margin-bottom: 20px;
-        }
-        
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 70px;
-            }
-            .sidebar-header h2, .sidebar-header p,
-            .menu-section-title, .sidebar-menu a span {
-                display: none;
-            }
-            .sidebar-menu a {
-                justify-content: center;
-            }
-            .main-content {
-                margin-left: 70px;
-            }
-        }
     </style>
 </head>
 <body>
@@ -363,7 +254,7 @@ if (isset($_GET['delete'])) {
             <div class="menu-section">
                 <div class="menu-section-title">Main Menu</div>
                 <ul>
-                      <li><a href="teacher_detail.php">
+                     <li><a href="teacher_detail.php">
                         <i class="fas fa-home"></i>
                         <span>Teacher Detail</span>
                     </a></li>
@@ -383,7 +274,7 @@ if (isset($_GET['delete'])) {
                         <i class="fas fa-user-check"></i>
                         <span>Attendance</span>
                     </a></li>
-                    <li><a href="teacher_result.php" > <!--class="active"> -->
+                     <li><a href="teacher_result.php" ><!--class="active"> -->
                         <i class="fas fa-chart-line"></i>
                         <span>Results</span>
                     </a></li>
@@ -403,9 +294,139 @@ if (isset($_GET['delete'])) {
     <!-- Main Content -->
     <div class="main-content">
         <div class="page-header">
-            <h1><i class="fas fa-chart-line"></i> Teacher Result</h1>
-        </div>
+            <h1> <i class="fas fa-user-check"></i>Student result</h1>
+     </div>
+   </div>
+<!-- form container -->
+     <div class="container">
+
+    <h3>Student Details</h3>
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="roll" placeholder="Roll No">
+    <input type="text" id="class" placeholder="Class">
+
+    <h3>Enter Subject Marks</h3>
+    <input type="number" id="sub1" placeholder="Math">
+    <input type="number" id="sub2" placeholder="Science">
+    <input type="number" id="sub3" placeholder="English">
+    <input type="number" id="sub4" placeholder="Hindi">
+    <input type="number" id="sub5" placeholder="Computer">
+
+    <button class="generate" onclick="generateResult()">Generate Result</button>
+    <button class="print" onclick="window.print()">Print / Save PDF</button>
+
+    <div class="result-box" id="result"></div>
+
+   </div>
+
+  
         
-      
+<script>
+function generateResult(){
+
+    var name = document.getElementById("name").value;
+    var roll = document.getElementById("roll").value;
+    var studentClass = document.getElementById("class").value;
+
+    var m1 = parseInt(document.getElementById("sub1").value) || 0;
+    var m2 = parseInt(document.getElementById("sub2").value) || 0;
+    var m3 = parseInt(document.getElementById("sub3").value) || 0;
+    var m4 = parseInt(document.getElementById("sub4").value) || 0;
+    var m5 = parseInt(document.getElementById("sub5").value) || 0;
+
+    var total = m1 + m2 + m3 + m4 + m5;
+    var percentage = total / 5;
+
+    var grade = "";
+
+    if(percentage >= 90){
+        grade = "A+";
+    }
+    else if(percentage >= 75){
+        grade = "A";
+    }
+    else if(percentage >= 60){
+        grade = "B";
+    }
+    else if(percentage >= 50){
+        grade = "C";
+    }
+    else{
+        grade = "Fail";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h3>Student Result</h3>
+
+        <table>
+            <tr>
+                <th colspan="2">Student Information</th>
+            </tr>
+            <tr>
+                <td><strong>Name</strong></td>
+                <td>${name}</td>
+            </tr>
+            <tr>
+                <td><strong>Roll No</strong></td>
+                <td>${roll}</td>
+            </tr>
+            <tr>
+                <td><strong>Class</strong></td>
+                <td>${studentClass}</td>
+            </tr>
+        </table>
+
+        <br>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+            <tr><td>Math</td><td>${m1}</td></tr>
+            <tr><td>Science</td><td>${m2}</td></tr>
+            <tr><td>English</td><td>${m3}</td></tr>
+            <tr><td>Hindi</td><td>${m4}</td></tr>
+            <tr><td>Computer</td><td>${m5}</td></tr>
+            <tr>
+                <th>Total</th>
+                <th>${total}</th>
+            </tr>
+            <tr>
+                <th>Percentage</th>
+                <th>${percentage.toFixed(2)}%</th>
+            </tr>
+            <tr>
+                <th>Grade</th>
+                <th>${grade}</th>
+            </tr>
+        </table>
+    `;
+}
+</script>
+
+        
+              
 </body> 
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

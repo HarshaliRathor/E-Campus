@@ -193,3 +193,131 @@ footer {
         width: 100%;
     }
 }
+/* 
+sidebar  */
+         *{
+    margin: 0;
+    padding: 0;
+    font-family: "poppins ,sans-serif";
+}
+.main_box{
+    /* background: url("../images/photo2.jpeg");  */
+     background-color: rgba(239, 3, 239, 0.35);
+      height: 100vh;  
+    background-size: cover;
+    /* object-fit:cover; */
+    /* overflow:hidden; */
+}
+ .btn_one {
+color:black;
+ font-size: 30px;
+font-weight: 700px; 
+ position: absolute;
+left: 16px;
+line-height: 80px; 
+ cursor: pointer;
+transition: all 0.3s linear;   
+
+  }
+   .sidebar_menu{            /*ye cross button ke pass */
+    position: fixed;
+     left: -350px ;   
+      height: 100%;
+     width: 250px; 
+     /* background-color: rgba(11, 94, 237, 0.1); */
+    box-shadow: 0 0 10px rgba(58, 9, 170, 0.9);
+    transition: all 0.3s linear; 
+     background-color: rgba(239, 3, 239, 0.35);
+ }
+ /* .sidebar_menu .logo {
+    position: absolute;
+     width:100px; 
+     height:300px; 
+     line-height: 50px;  
+     box-shadow: 0px 2px 10px rgba(133, 10, 10, 0.35); 
+     height: 60px;
+ } */
+  .sidebar_menu .Logo a{
+     position: absolute;
+    left: 45px;
+    color:black;  
+     text-decoration:none;
+    font-size: 20px;
+    font-weight: 900px; 
+     top : 10px;
+  }  
+ .sidebar_menu .btn_two i{
+    color: black;
+    font-size: 25px;
+    line-height: 60px;
+    position: absolute;
+    left: 170px; 
+     opacity: 1;
+   cursor: pointer;
+   transition: all 0.3s linear;
+   top : 20px
+} 
+ 
+ .sidebar_menu .menu{
+   position: absolute;           /*  ye pure menu ke liye */
+    width: 100%;
+    top: 80px;
+   background-color: rgba(239, 3, 239, 0.35);
+} 
+ .sidebar_menu .menu li{
+    margin-top: 6px;
+    padding: 14px 30px;
+ }
+
+.sidebar_menu .menu i,a{
+color:white;
+text :dark;
+text-decoration: none;
+font-size: 20px; 
+font-weight: 900px;
+
+}
+.sidebar_menu .menu i{
+    padding-right:3px ;
+
+}
+.sidebar_menu .Social_media {
+    position: absolute;
+    bottom: 20px; 
+    left: 20px;
+
+}
+.sidebar_menu .Social_media i {
+    color:white;
+      opacity: 0.5;    /* haver kerne per dark hoker dikhe */
+    padding: 5px; 
+}
+     #check{
+         display: none; 
+    }
+    .sidebar_menu .menu li:hover{
+    box-shadow: 0 0 10px rgba(16, 26, 115, 0.35);
+
+   }
+   .btn_one i:hover{
+    font-size: 40px;
+
+   }
+   .btn_two i:hover{
+    font-size:40px;
+   }  
+    .sidebar_menu .Social_media i:hover{
+    opacity: 1;
+    transform: scale(1.2);  /* haver kerne per bade dikhe */
+
+   }
+   #check:checked ~ .sidebar_menu{   
+      left: 0;
+   }
+   #check:checked ~ .btn_one i{
+    opacity: 0;
+   } 
+  
+   #check:checked ~ .sidebar_menu .btn_two i{
+    opacity: 1;
+   }
